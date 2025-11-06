@@ -61,7 +61,10 @@ export const Thread = ({ threadId, onFirstMessageSent }: ThreadProps) => {
           <div className="flex-shrink-0">
             <div className="w-full p-4 pb-6">
               <div className="mx-auto max-w-3xl">
-                <MessageInput onSendMessage={handleSendMessage} isLoading={isSending} />
+                <MessageInput
+                  onSendMessage={handleSendMessage}
+                  isLoading={isSending}
+                />
               </div>
             </div>
           </div>
@@ -77,7 +80,10 @@ export const Thread = ({ threadId, onFirstMessageSent }: ThreadProps) => {
                 Start a new conversation by sending a message
               </p>
             </div>
-            <MessageInput onSendMessage={handleSendMessage} isLoading={isSending} />
+            <MessageInput
+              onSendMessage={handleSendMessage}
+              isLoading={isSending}
+            />
           </div>
         </div>
       )}

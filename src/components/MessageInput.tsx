@@ -9,6 +9,10 @@ interface MessageInputProps {
   onSendMessage: (message: string, opts?: MessageOptions) => Promise<void>;
   isLoading?: boolean;
   maxLength?: number;
+  provider?: string;
+  setProvider?: (provider: string) => void;
+  model?: string;
+  setModel?: (model: string) => void;
 }
 
 export const MessageInput = ({
@@ -18,12 +22,11 @@ export const MessageInput = ({
 }: MessageInputProps) => {
   const [message, setMessage] = useState("");
   const [isFocused, setIsFocused] = useState(false);
-  const [provider, setProvider] = useState<string>("google");
-  const [model, setModel] = useState<string>("gemini-2.5-flash");
+  const [provider, setProvider] = useState<string>("openai");
+  const [model, setModel] = useState<string>("gpt-4o-mini");
   const [approveAllTools, setApproveAllTools] = useState<boolean>(false);
   const [settingsExpanded, setSettingsExpanded] = useState<boolean>(false);
 
-  // UI settings for toggling tool messages
   const { hideToolMessages, toggleToolMessages } = useUISettings();
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -41,6 +44,7 @@ export const MessageInput = ({
 
     await onSendMessage(message, {
       model,
+      provider,
       tools: [],
       approveAllTools: approveAllTools,
     });
@@ -52,9 +56,8 @@ export const MessageInput = ({
   return (
     <form onSubmit={handleSubmit} className="relative">
       <div
-        className={`relative mx-auto flex max-w-[80%] flex-col rounded-lg border transition-all duration-200 ${
-          isFocused ? "border-blue-500 shadow-sm" : "border-gray-200"
-        }`}
+        className={`relative mx-auto flex max-w-[80%] flex-col rounded-lg border transition-all duration-200 ${isFocused ? "border-blue-500 shadow-sm" : "border-gray-200"
+          }`}
       >
         {/* Settings Panel */}
         <SettingsPanel
@@ -128,9 +131,8 @@ export const MessageInput = ({
                 type="submit"
                 size="sm"
                 disabled={!message.trim() || isLoading}
-                className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full p-0 ${
-                  message.trim() && !isLoading ? "bg-primary hover:bg-primary/90 text-white" : ""
-                }`}
+                className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full p-0 ${message.trim() && !isLoading ? "bg-primary hover:bg-primary/90 text-white" : ""
+                  }`}
                 aria-label="Send message"
               >
                 {isLoading ? (

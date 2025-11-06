@@ -26,6 +26,16 @@ export const ModelConfiguration = ({
   // Fetch MCP tools data
   const { data: mcpToolsData, isLoading: mcpToolsLoading } = useMCPTools();
 
+  // Handle provider change and update model to default for that provider
+  const handleProviderChange = (newProvider: string) => {
+    setProvider(newProvider);
+    if (newProvider === "openai") {
+      setModel("gpt-4o-mini");
+    } else if (newProvider === "google") {
+      setModel("gemini-2.5-flash");
+    }
+  };
+
   // Hide MCP tooltip when clicking outside
   useEffect(() => {
     if (!showMCPTooltip) return;
@@ -65,7 +75,7 @@ export const ModelConfiguration = ({
           </span>
           <select
             value={provider}
-            onChange={(e) => setProvider(e.target.value)}
+            onChange={(e) => handleProviderChange(e.target.value)}
             className="flex-1 rounded border border-gray-300 bg-white px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
           >
             <option value="google">Google</option>
@@ -77,12 +87,27 @@ export const ModelConfiguration = ({
       {/* Model Selection */}
       <div className="space-y-2">
         <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Model</label>
-        <input
-          value={model}
-          onChange={(e) => setModel(e.target.value)}
-          placeholder="Enter model name"
-          className="w-full rounded border border-gray-300 bg-white px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
-        />
+        {provider === "openai" ? (
+          <select
+            value={model}
+            onChange={(e) => setModel(e.target.value)}
+            className="w-full rounded border border-gray-300 bg-white px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+          >
+            <option value="gpt-4o">GPT-4o</option>
+            <option value="gpt-4o-mini">GPT-4o Mini</option>
+            <option value="gpt-4-turbo">GPT-4 Turbo</option>
+            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+            <option value="o1-preview">o1 Preview</option>
+            <option value="o1-mini">o1 Mini</option>
+          </select>
+        ) : (
+          <input
+            value={model}
+            onChange={(e) => setModel(e.target.value)}
+            placeholder="Enter model name"
+            className="w-full rounded border border-gray-300 bg-white px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+          />
+        )}
       </div>
 
       {/* MCP Tools Display */}
